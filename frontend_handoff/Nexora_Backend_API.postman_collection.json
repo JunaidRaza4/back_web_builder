@@ -1,0 +1,201 @@
+{
+  "info": {
+    "name": "Nexora Agentic AI Backend API (v1)",
+    "description": "Actual registered FastAPI routes extracted from app/main.py OpenAPI schema (17 endpoints). No secrets included.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      { "key": "token", "value": "{{access_token}}", "type": "string" }
+    ]
+  },
+  "item": [
+    {
+      "name": "System",
+      "item": [
+        {
+          "name": "GET Health",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/health"
+          }
+        },
+        {
+          "name": "GET Ready",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/ready"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Templates",
+      "item": [
+        {
+          "name": "GET Templates Search",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/templates?q=&category=&industry=&style=&page=1&page_size=20"
+          }
+        },
+        {
+          "name": "GET Template Detail",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/templates/{{template_id}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Copilot",
+      "item": [
+        {
+          "name": "POST Copilot Request",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"site_id\": \"{{site_id}}\",\n  \"page_id\": \"{{page_id}}\",\n  \"component_id\": \"{{component_id}}\",\n  \"prompt\": \"Change the hero heading to Welcome to Nexora\",\n  \"locale\": \"en\"\n}"
+            },
+            "url": "{{base_url}}/api/v1/copilot/requests"
+          }
+        },
+        {
+          "name": "POST Copilot Batch",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"site_id\": \"{{site_id}}\",\n  \"page_id\": \"{{page_id}}\",\n  \"prompts\": [\n    \"Change the hero heading to Freshly Baked\",\n    \"Set cta label to Order Now\"\n  ],\n  \"locale\": \"en\"\n}"
+            },
+            "url": "{{base_url}}/api/v1/copilot/batch"
+          }
+        },
+        {
+          "name": "POST Copilot Template-First Generate",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"business_brief\": \"Create a warm website for my local bakery\",\n  \"industry\": \"bakery\",\n  \"style\": \"warm\",\n  \"locale\": \"en\",\n  \"use_llm\": true\n}"
+            },
+            "url": "{{base_url}}/api/v1/copilot/generate"
+          }
+        },
+        {
+          "name": "GET Copilot Request Status",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/copilot/requests/{{request_id}}"
+          }
+        },
+        {
+          "name": "GET Copilot Preview Diff",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/copilot/requests/{{request_id}}/preview"
+          }
+        },
+        {
+          "name": "PATCH Copilot Proposal Edit",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"summary\": \"User-refined heading\",\n  \"proposed_actions\": [\n    {\n      \"action\": \"update_component_property\",\n      \"target\": { \"page_id\": \"{{page_id}}\", \"component_id\": \"{{component_id}}\" },\n      \"property\": \"text\",\n      \"before\": \"Old Heading\",\n      \"after\": \"Updated Heading\"\n    }\n  ]\n}"
+            },
+            "url": "{{base_url}}/api/v1/copilot/requests/{{request_id}}/proposal"
+          }
+        },
+        {
+          "name": "POST Copilot Approve",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expected_base_revision\": 14\n}"
+            },
+            "url": "{{base_url}}/api/v1/copilot/requests/{{request_id}}/approve"
+          }
+        },
+        {
+          "name": "POST Copilot Reject",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"Not needed\"\n}"
+            },
+            "url": "{{base_url}}/api/v1/copilot/requests/{{request_id}}/reject"
+          }
+        },
+        {
+          "name": "POST Copilot Undo",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/v1/copilot/requests/{{request_id}}/undo"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Content, SEO, Media & Usage",
+      "item": [
+        {
+          "name": "POST Content Generate",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"site_id\": \"{{site_id}}\",\n  \"page_id\": \"{{page_id}}\",\n  \"content_type\": \"heading\",\n  \"instruction\": \"Write a crisp SaaS hero headline\",\n  \"tone\": \"professional\",\n  \"locale\": \"en\"\n}"
+            },
+            "url": "{{base_url}}/api/v1/content/generate"
+          }
+        },
+        {
+          "name": "POST SEO Suggestions",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"site_id\": \"{{site_id}}\",\n  \"page_id\": \"{{page_id}}\",\n  \"locale\": \"en\"\n}"
+            },
+            "url": "{{base_url}}/api/v1/seo/suggestions"
+          }
+        },
+        {
+          "name": "POST Media Request",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"site_id\": \"{{site_id}}\",\n  \"action\": \"search\",\n  \"prompt\": \"modern office workspace\",\n  \"aspect_ratio\": \"16:9\"\n}"
+            },
+            "url": "{{base_url}}/api/v1/media/requests"
+          }
+        },
+        {
+          "name": "GET Usage",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/usage"
+          }
+        }
+      ]
+    }
+  ]
+}
