@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Nexora Agentic AI Backend
 
 Modular FastAPI backend for the Nexora Website Builder Agentic AI Copilot.
@@ -30,3 +31,6 @@ Modular FastAPI backend for the Nexora Website Builder Agentic AI Copilot.
 ## Documentation
 - [Frontend Integration Guide](docs/FRONTEND_INTEGRATION.md)
 - [Core API Contracts](docs/CORE_API_CONTRACTS.md)
+=======
+# back_web_builder
+>>>>>>> 62157e61d22f549471bcd22377685855e1073e15
